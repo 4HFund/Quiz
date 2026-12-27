@@ -1,21 +1,36 @@
-# Foundery Bible Challenge
+# The Foundery — Before Worship
 
-A reusable pre-service Bible trivia countdown for The Foundery Church.
+A reusable, ten-minute pre-service show for The Foundery Church. The main page starts at **15:00 until service** and stops at **05:00**, ready for the media team to play its existing five-minute countdown video.
 
-## Run the countdown
+## Run the pre-show
 
-Open `index.html` in a modern browser or serve this repository through GitHub Pages. Choose a question pack and duration, optionally select a local audio file, and press **Start countdown**. Capture the browser window in OBS or send the fullscreen view to a sanctuary display.
+1. Open the site in a modern browser and choose a trivia pack.
+2. Edit the announcements and save. Five announcement slots per show are available; additional announcements rotate when randomization is enabled. With fewer than five announcements, the existing announcements repeat; an empty list uses connection prompts.
+3. Optionally select a local audio file for the background.
+4. Select **Start 10-minute pre-show**. Move the fullscreen browser window to the sanctuary display or capture it in OBS.
+5. At **05:00**, cue the existing countdown video in ProPresenter. The app stops and holds its welcome slide; it does not start the separate video automatically.
 
-- Four packs, 80 questions, with Scripture references.
-- 3-, 5-, 7-, and 10-minute countdowns.
-- Space: pause/resume; N: skip to next question; F: fullscreen; Escape: leave fullscreen.
-- Import or export custom question packs as text, one question per line: `Question | A | B | C | D | CorrectLetter | Scripture`. Custom packs and settings are saved on the local browser.
-- Audio is optional and loaded from a local file only; it is not uploaded.
+## Programming
+
+- 10 trivia questions with automatic Scripture answer reveals (16 seconds question, 6 seconds reveal).
+- 5 Bible facts, 5 Scripture graphics (KJV excerpts), 5 announcements, and 5 interactive congregation prompts, plus the opening and handoff.
+- A full run is 600 seconds. The source includes 80 trivia questions, 15 facts, 15 verse graphics, and 7 connection prompts.
+- Announcements support an optional HTTPS photo URL. No photo is uploaded to the repository.
+- Announcement edits, settings and custom trivia question packs are browser-local. Export and import announcement or question packs to move them between computers.
+- Optional music is loaded from the operator's local file, played only in that browser, and faded during the last 10 seconds.
+
+## Operator controls
+
+Space: pause/resume; N: skip ahead (advances the show clock); F: fullscreen; Escape: leave fullscreen. Move the pointer for on-air controls.
+
+## Original trivia-only mode
+
+Use the **Trivia-only mode** link to open `trivia.html`. The original countdown supports 3, 5, 7 and 10 minutes with 4 question packs; it is separate from the 15:00→05:00 pre-show.
 
 ## GitHub Pages
 
-In repository Settings → Pages, select Deploy from a branch, then `main` and `/(root)`. This application uses relative paths and requires no build step.
+Deploy from branch `main` and `/(root)` in repository Settings → Pages. No build step is needed.
 
-## Planned live multiplayer
+## Future live multiplayer
 
-The current version runs a local countdown. Live phones and a leaderboard require a shared backend. The planned upgrade uses a separate Firebase project with anonymous player IDs, room codes, nickname moderation, synchronized question deadlines, one answer per player per question, trusted scoring, and an on-screen leaderboard. Player scores are not yet synchronized and no Firebase project or credentials are included.
+Phone participation and live leaderboards are not implemented yet. A separate Firebase project is planned for anonymous player identities, session codes, moderated nicknames, timed answers and trusted scoring.
