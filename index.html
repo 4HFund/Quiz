@@ -1,53 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101721">
-<meta name="description" content="The Foundery Church's live Bible trivia countdown.">
-<title>Foundery Bible Challenge</title>
-<link rel="stylesheet" href="style.css">
-</head>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101721"><meta name="description" content="The Foundery's live pre-service show: Bible trivia, announcements, Scripture and more."><title>The Foundery | Before Worship</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="preshow.css"></head>
 <body>
-<main id="setup">
-  <header class="setup-header"><div class="wordmark"><span class="brand-mark">F<span>.</span></span><div>THE FOUNDERY CHURCH<span class="subbrand">MEDIA &amp; PRODUCTION</span></div></div><div class="station">TRIVIA STUDIO</div></header>
-  <div class="studio">
-    <section class="intro-panel">
-      <p class="eyebrow">SUNDAY STARTS HERE</p>
-      <h1>Bible<br><em>Challenge.</em></h1>
-      <p class="intro-copy">The moments before worship, made meaningful.</p>
-      <div class="form-panel">
-        <div class="form-heading"><h2>Prepare the countdown</h2><span class="chip">Ready to play</span></div>
-        <div class="fields"><label>Question pack<select id="pack"><option value="mixed">Bible IQ · Mixed knowledge</option><option value="build">A Time to Build · Faith in action</option><option value="family">Kids vs. Grownups · Family</option><option value="deep">The Impossible Round · Challenge</option><option value="custom">My custom questions</option></select></label><label>Service countdown<select id="duration"><option value="180">3 minutes</option><option value="300" selected>5 minutes</option><option value="420">7 minutes</option><option value="600">10 minutes</option></select></label></div>
-        <div class="settings-row"><label class="toggle"><input type="checkbox" id="shuffle" checked><span>Shuffle questions &amp; answers</span></label><label class="toggle"><input type="checkbox" id="autofull" checked><span>Open fullscreen</span></label></div>
-        <div class="audio-row"><label class="file-label" for="soundtrack">Optional soundtrack <span id="soundName">Choose your audio file</span></label><input hidden type="file" id="soundtrack" accept="audio/*"><button id="removeAudio" class="text-button" hidden>Remove</button></div>
-        <div id="volumeRow" class="volume-row" hidden><label for="volume">Music volume</label><input id="volume" type="range" min="0" max="100" value="45"></div>
-        <button id="launch" class="primary"><span class="play-triangle"></span> Start countdown <span class="button-meta" id="launchTime">05:00</span></button>
-        <p class="help" id="roundInfo">15 questions · 13 seconds to answer · 5 seconds to reveal</p>
-        <p id="setupError" class="error" role="alert" hidden></p>
-      </div>
-    </section>
-    <section class="right-panel">
-      <div class="preview-label"><span>LIVE SCREEN PREVIEW</span><span>16:9</span></div>
-      <div class="preview">
-        <div class="mini-top"><div class="mini-logo">THE FOUNDERY<br><b>BIBLE CHALLENGE</b></div><div class="mini-count">05:00<small>UNTIL SERVICE</small></div></div>
-        <div class="mini-content"><p class="mini-round">BIBLE IQ</p><h3 id="previewQuestion">Who defeated Goliath?</h3><div class="mini-answers" id="previewAnswers"><span><b>A</b> Moses</span><span><b>B</b> David</span><span><b>C</b> Joshua</span><span><b>D</b> Samuel</span></div></div><div class="mini-bottom"><span>THINK YOU KNOW?</span><div class="mini-progress"><i></i></div></div>
-      </div>
-      <section class="operator"><h2>On-air controls</h2><div class="shortcuts"><div><kbd>Space</kbd> Pause / resume</div><div><kbd>N</kbd> Next question</div><div><kbd>F</kbd> Fullscreen</div><div><kbd>Esc</kbd> Exit fullscreen</div></div><p>Capture this browser window in OBS, or send it to your projector as a full-screen display. Move your pointer to reveal controls while on air.</p></section>
-      <details class="editor" id="editor"><summary>Manage custom questions <span id="customCount">0 questions</span></summary><p>One question per line, separated by vertical bars. Correct choice: A, B, C, or D. Your pack stays on this browser.</p><textarea id="customInput" rows="7" spellcheck="false" placeholder="Who built the ark? | Noah | Moses | David | Peter | A | Genesis 6:14"></textarea><div class="editor-actions"><button class="secondary" id="saveCustom">Save question pack</button><button class="secondary" id="downloadCustom">Export text</button><label class="secondary import-label" for="importCustom">Import text</label><input hidden type="file" accept=".txt,text/plain" id="importCustom"></div><p id="customStatus" role="status"></p></details>
-    </section>
-  </div>
-  <footer>THE FOUNDERY CHURCH <span>•</span> More than a Sunday.</footer>
-</main>
-<section id="stage" class="stage" hidden aria-label="Live Bible trivia screen">
-  <div class="stage-grid"></div><div class="stage-orb orb-one"></div><div class="stage-orb orb-two"></div><div class="frame">
-    <header class="stage-header"><div class="stage-brand"><span class="stage-symbol">F<span>.</span></span><div><span>THE FOUNDERY CHURCH</span><strong>BIBLE CHALLENGE</strong></div></div><div class="clock"><span id="clock">05:00</span><small>UNTIL SERVICE</small></div></header>
-    <div id="stageContent" class="stage-content"></div>
-    <div class="stage-footer"><div class="stage-footer-copy"><span id="stageLabel">GET READY</span><span id="stageHint">Play along from your seat.</span></div><div class="progress-track"><div id="progressFill"></div></div><div id="stageSeconds" class="stage-seconds"></div></div>
-  </div>
-  <div id="pausedBadge" hidden>PAUSED</div>
-  <div class="controls" id="controls"><button id="pause">Pause</button><button id="next">Next question</button><button id="full">Fullscreen</button><button id="exit">End &amp; return</button></div>
+<main id="showSetup" class="show-studio">
+<header class="studio-header"><div class="wordmark"><span class="brand-mark">F<span>.</span></span><div>THE FOUNDERY CHURCH<span class="subbrand">MEDIA &amp; PRODUCTION</span></div></div><nav><a class="studio-link" href="trivia.html">Trivia-only mode</a></nav></header>
+<section class="show-hero"><div><p class="eyebrow">THE SUNDAY PRE-SHOW</p><h1>Before<br><em>Worship.</em></h1><p class="show-lead">Ten minutes to connect, laugh, learn and get ready for what matters most.</p></div><div class="window-card"><span>YOUR SERVICE WINDOW</span><div class="window-numbers"><strong>15:00</strong><div class="window-line"></div><strong>05:00</strong></div><div class="window-labels"><span>Pre-show begins</span><span>Countdown video</span></div><p>Runs for exactly 10 minutes, then holds for your separate five-minute video.</p></div></section>
+<div class="show-workbench"><section class="setup-column"><div class="section-heading"><div><h2>Build today's show</h2><p>Choose the content your congregation will see.</p></div></div>
+<div class="show-panel">
+<div class="show-field"><label for="questionPack">Trivia question pack</label><select id="questionPack"><option value="mixed">Bible IQ · Mixed knowledge</option><option value="build">A Time to Build · Faith in action</option><option value="family">Kids vs. Grownups · Family</option><option value="deep">The Impossible Round · Challenge</option><option value="custom">My custom questions</option></select><p id="packStatus" class="muted"></p></div>
+<div class="show-options"><label class="toggle"><input type="checkbox" id="randomize" checked> Refresh trivia, facts and verses each run</label><label class="toggle"><input type="checkbox" id="showFullscreen" checked> Enter fullscreen on start</label></div>
+<div class="show-field sound-field"><label for="musicFile">Optional background music</label><div class="file-row"><label for="musicFile" class="music-picker"><span id="musicName">Choose an audio file</span></label><input type="file" id="musicFile" accept="audio/*" hidden><button id="clearMusic" class="small-btn" hidden>Remove</button></div><div id="musicVolumeRow" class="volume-row" hidden><label for="musicVolume">Volume</label><input id="musicVolume" type="range" min="0" max="100" value="45"></div><p class="muted">Music is played locally and fades out before your countdown video.</p></div>
+<button id="startShow" class="primary show-launch"><span class="play-triangle"></span> Start 10-minute pre-show <span class="button-meta">15:00</span></button><p id="setupMsg" class="muted" role="status"></p>
+</div>
+<section class="ann-panel"><div class="section-heading"><div><h2>Announcements</h2><p>Edit this Sunday’s slides. Five slots are used per show; extra announcements rotate when shuffle is on. Changes are saved in this browser.</p></div><button id="addAnnouncement" class="small-btn">+ Add</button></div><div id="announcementList"></div><div class="ann-footer"><button class="small-btn" id="saveAnnouncements">Save announcements</button><button class="text-button" id="exportAnnouncements">Export</button><label class="text-button import-ann" for="importAnnouncements">Import</label><input hidden type="file" accept=".json,application/json" id="importAnnouncements"><span id="annStatus" class="muted" role="status"></span></div></section>
 </section>
-<script src="questions.js"></script>
-<script src="app.js"></script>
+<aside class="show-aside"><div class="section-heading"><div><h2>On-air look</h2><p>Designed for sanctuary screens.</p></div></div>
+<div class="screen-preview"><div class="screen-top"><span>THE FOUNDERY<br><b>BEFORE WORSHIP</b></span><div><strong>15:00</strong><small>UNTIL SERVICE</small></div></div><div class="screen-content"><span class="screen-kicker">BIBLE FACT</span><h3>The first garden<br>in Scripture.</h3><p>Genesis 2:8</p></div><div class="screen-bottom"><span>GROW IN THE WORD</span><span>THE FOUNDERY CHURCH</span></div></div>
+<div class="lineup-panel"><h2>Today's format</h2><p class="muted">A new moment every 8–24 seconds.</p><div class="lineup"><div><span class="dot gold"></span><strong>10 trivia questions</strong><small>3:40</small></div><div><span class="dot blue"></span><strong>5 Bible facts</strong><small>1:30</small></div><div><span class="dot plum"></span><strong>5 Scripture graphics</strong><small>1:30</small></div><div><span class="dot teal"></span><strong>5 announcement slots</strong><small>2:00</small></div><div><span class="dot cream"></span><strong>Welcome &amp; connection</strong><small>1:20</small></div></div><div class="lineup-total"><strong>Total</strong><strong>10:00</strong></div></div>
+<div class="operator"><h2>Media team controls</h2><div class="shortcuts"><div><kbd>Space</kbd> Pause / resume</div><div><kbd>N</kbd> Skip ahead</div><div><kbd>F</kbd> Fullscreen</div><div><kbd>Esc</kbd> Exit fullscreen</div></div><p>Move the pointer to reveal the controls. The pre-show stops at 05:00; cue your existing countdown video then. Skipping advances the show clock.</p></div></aside></div>
+<footer>THE FOUNDERY CHURCH <span>•</span> More than a Sunday.</footer></main>
+<section id="preStage" class="pre-stage" hidden aria-label="The Foundery pre-service show"><div class="stage-wash"></div><div class="stage-lines"></div><div class="pre-frame">
+<header class="pre-header"><div class="stage-brand"><span class="stage-symbol">F<span>.</span></span><div><span>THE FOUNDERY CHURCH</span><strong>BEFORE WORSHIP</strong></div></div><div class="clock"><span id="preClock">15:00</span><small>UNTIL SERVICE</small></div></header>
+<div id="preContent" class="pre-content"></div>
+<footer class="pre-footer"><div class="pre-footer-copy"><span id="preLabel">WELCOME</span><span id="preHint">We're glad you're here.</span></div><div id="preSeconds" class="pre-seconds"></div><div class="pre-progress"><div id="preProgress"></div></div></footer>
+</div><div id="prePaused" class="paused-overlay" hidden>PAUSED</div><div class="controls pre-controls" id="preControls"><button id="prePause">Pause</button><button id="preNext">Skip ahead</button><button id="preFull">Fullscreen</button><button id="preEnd">End &amp; return</button></div></section>
+<script src="questions.js"></script><script src="show-content.js"></script><script src="preshow.js"></script>
 </body></html>
