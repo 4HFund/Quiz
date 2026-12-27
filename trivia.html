@@ -7,10 +7,12 @@
 <meta name="description" content="The Foundery Church's live Bible trivia countdown.">
 <title>Foundery Bible Challenge</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="logo-asset.css">
+<link rel="stylesheet" href="foundery-brand.css">
 </head>
 <body>
 <main id="setup">
-  <header class="setup-header"><div class="wordmark"><span class="brand-mark">F<span>.</span></span><div>THE FOUNDERY CHURCH<span class="subbrand">MEDIA &amp; PRODUCTION</span></div></div><a class="station" href="index.html" style="text-decoration:none">BACK TO PRE-SHOW</a></header>
+  <header class="setup-header"><div class="wordmark"><span class="foundery-logo studio-logo" role="img" aria-label="The Foundery Church logo"></span><div class="studio-brand-copy">MEDIA &amp; PRODUCTION<span class="subbrand">BIBLE CHALLENGE</span></div></div><a class="station" href="index.html" style="text-decoration:none">BACK TO PRE-SHOW</a></header>
   <div class="studio">
     <section class="intro-panel">
       <p class="eyebrow">SUNDAY STARTS HERE</p>
@@ -41,7 +43,7 @@
 </main>
 <section id="stage" class="stage" hidden aria-label="Live Bible trivia screen">
   <div class="stage-grid"></div><div class="stage-orb orb-one"></div><div class="stage-orb orb-two"></div><div class="frame">
-    <header class="stage-header"><div class="stage-brand"><span class="stage-symbol">F<span>.</span></span><div><span>THE FOUNDERY CHURCH</span><strong>BIBLE CHALLENGE</strong></div></div><div class="clock"><span id="clock">05:00</span><small>UNTIL SERVICE</small></div></header>
+    <header class="stage-header"><div class="stage-brand"><span class="foundery-logo stage-logo" role="img" aria-label="The Foundery Church logo"></span><div><strong>BIBLE CHALLENGE</strong></div></div><div class="clock"><span id="clock">05:00</span><small>UNTIL SERVICE</small></div></header>
     <div id="stageContent" class="stage-content"></div>
     <div class="stage-footer"><div class="stage-footer-copy"><span id="stageLabel">GET READY</span><span id="stageHint">Play along from your seat.</span></div><div class="progress-track"><div id="progressFill"></div></div><div id="stageSeconds" class="stage-seconds"></div></div>
   </div>
@@ -51,4 +53,5 @@
 <script src="questions.js"></script>
 <script src="app.js"></script>
 </body></html>
+
 
