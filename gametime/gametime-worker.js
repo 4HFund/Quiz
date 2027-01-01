@@ -19,9 +19,14 @@ function gtNormalize(rounds){
   const base={kind:r.kind,duration,prompt:gtTrim(r.prompt,180),icon:gtTrim(r.icon,24),explain:gtTrim(r.explain,200)};
   if(r.kind==='race')return {...base,prompt:'Tap to boost your racer!',options:[],correct:-1};
   if(!base.prompt||!Array.isArray(r.options)||r.options.length<2||r.options.length>4||r.options.some(x=>!gtTrim(x,75))||!Number.isInteger(r.correct)||r.correct<0||r.correct>=r.options.length)throw Error('Each question needs a prompt, 2–4 choices and a correct answer.');
-  if(r.photo){
-   if(typeof r.photo!=='string'||r.photo.length>105000||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r.photo))throw Error('Choose a smaller JPEG photo.');
-   photos.push([i,r.photo]);base.photo=true;
+  let photo=r.photo;
+  if(!photo&&r.photoPreset){
+   if(typeof GT_PRESET_PHOTOS==='undefined'||typeof r.photoPreset!=='string'||!Object.prototype.hasOwnProperty.call(GT_PRESET_PHOTOS,r.photoPreset))throw Error('Saved photo unavailable. Remove or replace the preset photo.');
+   photo=GT_PRESET_PHOTOS[r.photoPreset];
+  }
+  if(photo){
+   if(typeof photo!=='string'||photo.length>105000||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(photo))throw Error('Choose a smaller JPEG photo.');
+   photos.push([i,photo]);base.photo=true;
   }
   return {...base,options:r.options.map(x=>gtTrim(x,75)),correct:r.correct};
  });
