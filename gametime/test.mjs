@@ -7,7 +7,7 @@ const origin='https://example.test', hostKey='test-local-only-key';
 async function act(path,body,auth='',host=false){let headers={origin};if(host)headers.authorization='Bearer '+hostKey;if(auth)headers['x-player-token']=auth;if(body)headers['content-type']='application/json';let result=await ctx.handler(new Request(origin+'/api/gametime/'+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined}),storage,{HOST_KEY:hostKey});return [result.status,await result.json()]}
 let pack=['where','picture','song','higher','leader','race','trivia'].map(kind=>({kind,prompt:'Test clue',options:['Correct','Other'],correct:0,duration:10}));
 assert.equal((await act('host/create',{rounds:pack}))[0],401);
-let [status,g]=await act('host/create',{rounds:pack},'',true);assert.equal(status,200);assert.equal(g.phase,'lobby');const room=g.room;
+let [status,g]=await act('host/create',{rounds:pack},'',true);assert.equal(status,200);assert.equal(g.phase,'lobby');assert.deepEqual(g.route,pack.map(q=>q.kind));const room=g.room;
 let [s1,p1]=await act('join',{room,name:'Brave Lion',color:'#FFC857'});let [s2,p2]=await act('join',{room,name:'Swift Fox',color:'#59D8FF'});assert.equal(s1,200);assert.equal(s2,200);assert.equal((await act('join',{room,name:'Swift Fox'}))[0],409);
 await act('host/start',{},'',true);fakeNow+=3000;
 let [ss,q]=await act('state?room='+room,undefined,p1.token);assert.equal(q.question.kind,'where');assert.equal('correct' in q.question,false);assert.equal(q.me.score,0);
