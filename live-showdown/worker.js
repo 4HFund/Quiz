@@ -45,7 +45,7 @@ function alias(players){let taken=new Set(Object.values(players).map(p=>p.name))
 function dateKey(){const parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const v=Object.fromEntries(parts.map(x=>[x.type,x.value]));return v.year+"-"+v.month+"-"+v.day;}
 function code(){return Array.from({length:6},()=> "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[rand(32)]).join("");}
 function token(){return crypto.randomUUID()+crypto.randomUUID();}
-function authorized(req,env){const supplied=req.headers.get("authorization")||"";return typeof env.HOST_KEY==="string"&&env.HOST_KEY.length>=24&&supplied==="Bearer "+env.HOST_KEY;}
+function authorized(req,env){const supplied=req.headers.get("authorization")||"";return typeof env.HOST_KEY==="string"&&env.HOST_KEY.length>=16&&supplied==="Bearer "+env.HOST_KEY;}
 export default {async fetch(req,env){const url=new URL(req.url);if(!url.pathname.startsWith("/api/"))return env.ASSETS.fetch(req);
  if(req.method!=="GET"&&req.method!=="POST")return error("Method not allowed",405);
  if(req.method==="POST"&&req.headers.get("origin")!==url.origin)return error("Origin not allowed",403);
