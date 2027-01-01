@@ -46,3 +46,5 @@ test("worker rejects cross-origin posts and unauthenticated host",async()=>{
 
 import {roomQr} from "./public/qr-join.mjs";
 test("room QR contains the correct join URL and generates a valid data image",()=>{const q=roomQr("https://example.test","ABC234");assert.equal(q.url,"https://example.test/?room=ABC234");assert.match(q.image,/^data:image\/gif;base64,/);assert.throws(()=>roomQr("https://example.test","invalid"));});
+
+test("16-character minimum host key accepted, shorter and incorrect rejected",async()=>{const make=key=>({HOST_KEY:key,GAME:{idFromName:()=>0,get:()=>({fetch:()=>new Response("ok")})}});for(const [key,supplied,expected] of [["1234567890123456","1234567890123456",200],["123456789012345","123456789012345",401],["1234567890123456","wrong",401]]){let req=new Request("https://test.example/api/host/state",{headers:{authorization:"Bearer "+supplied}});assert.equal((await handler.fetch(req,make(key))).status,expected);}});
