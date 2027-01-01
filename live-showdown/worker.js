@@ -1,4 +1,6 @@
 import {BANK} from "./bank.js";
+import {League,leagueDate} from "./league.js";
+export {League};
 const LIMIT=250, TOTAL=600_000, LOBBY=60_000, QUESTION=35_000, REVEAL=10_000, BREAK=30_000;
 const additions=["Bold","Bright","Kind","Swift","Calm","Clever","Happy","Lucky","Brave","Mighty","Sunny","Golden","Curious","Dazzling","Playful","Steady"], animals=["Otter","Eagle","Fox","Bear","Tiger","Penguin","Falcon","Dolphin","Koala","Panda","Lion","Owl","Bison","Wolf","Gator","Rabbit"];
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
@@ -50,6 +52,7 @@ export default {async fetch(req,env){const url=new URL(req.url);if(!url.pathname
  if(req.method!=="GET"&&req.method!=="POST")return error("Method not allowed",405);
  if(req.method==="POST"&&req.headers.get("origin")!==url.origin)return error("Origin not allowed",403);
  if(url.pathname.startsWith("/api/host/")&&!authorized(req,env))return error("Host access required",401);
+ if(url.pathname.startsWith("/api/league/")){const date=leagueDate(),week=url.pathname==="/api/league/previous"?date.prev:date.week;return env.LEAGUE.get(env.LEAGUE.idFromName("league:"+week)).fetch(req);}
  const id=env.GAME.idFromName("foundery-season-2027");return env.GAME.get(id).fetch(req);
 }};
 export class Game {

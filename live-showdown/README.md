@@ -34,3 +34,8 @@ Add an optional large screen announcement playlist during intermissions using th
 node --test test.mjs
 ```
 Tests cover scheduling, question selection, score calculations, room lifecycle, host validation and QR creation. Local multi-device and deployed end-to-end tests are required before publishing.
+
+
+## Challenge League (all week)
+
+Visit `/league.html`. Daily Five: same five questions for everyone, one scored attempt per day, 100 points per correct answer, rankings reset every Monday Eastern time. Anonymous nickname and private token persist on the same browser for the week. Friendly head-to-head: create and share a match link, two people play the same questions on their own time; duels do not change daily standings. No personal identifiers, chat, money or prizes. Weekly data removed after eight weeks. Previous week's standings are available. New question sets rotate among 140 additional questions across seven categories; four weeks before repeats. Test with `node --test test.mjs league.test.mjs`.
