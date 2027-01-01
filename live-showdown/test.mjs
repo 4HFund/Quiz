@@ -43,3 +43,6 @@ test("worker rejects cross-origin posts and unauthenticated host",async()=>{
  const noAuth=new Request("https://test.example/api/host/create",{method:"POST",headers:{origin:"https://test.example"}});
  assert.equal((await handler.fetch(noAuth,env)).status,401);
 });
+
+import {roomQr} from "./public/qr-join.mjs";
+test("room QR contains the correct join URL and generates a valid data image",()=>{const q=roomQr("https://example.test","ABC234");assert.equal(q.url,"https://example.test/?room=ABC234");assert.match(q.image,/^data:image\/gif;base64,/);assert.throws(()=>roomQr("https://example.test","invalid"));});
