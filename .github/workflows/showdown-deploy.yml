@@ -1,0 +1,27 @@
+name: Deploy Foundery Sunday Showdown
+on:
+  push:
+    branches: [foundery-live-showdown]
+    paths: ['live-showdown/**', '.github/workflows/showdown-deploy.yml']
+permissions:
+  contents: read
+concurrency:
+  group: foundery-sunday-showdown
+  cancel-in-progress: false
+jobs:
+  test-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run tests
+        working-directory: live-showdown
+        run: node --test test.mjs
+      - name: Deploy only Foundery Showdown
+        working-directory: live-showdown
+        run: npx --yes wrangler@4 deploy --config wrangler.toml --name foundery-sunday-showdown
+        env:
+          CLOUDFLARE_ACCOUNT_ID: de57b4f272a14dbbcaf3f00e20640897
+          CLOUDFLARE_API_TOKEN: ${{ secrets.SHOWDOWN_CLOUDFLARE_API_TOKEN }}
