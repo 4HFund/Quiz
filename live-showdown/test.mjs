@@ -19,7 +19,8 @@ test("mock durable storage, room lifecycle, score privacy and archive",async()=>
  let create=await call("host/create",{practice:false},host);assert.equal(create.status,200);
  const room=create.data.room;
  assert.equal((await call("join",{room:"XXXXXX"})).status,404);
- let joined=await call("join",{room});assert.equal(joined.status,200);let player={"x-player-token":joined.data.token};
+ assert.equal((await call("join",{room,nickname:"bad<script>"})).status,400);
+ let joined=await call("join",{room,nickname:"Turbo Rocket 7"});assert.equal(joined.status,200);assert.equal(joined.data.me.name,"Turbo Rocket 7");assert.equal((await call("join",{room,nickname:"Turbo Rocket 7"})).status,409);let player={"x-player-token":joined.data.token};
  let joined2=await call("join",{room},player);assert.equal(joined2.data.token,joined.data.token);assert.equal(joined2.data.players,1);
  assert.equal((await call("answer",{room,index:0,choice:1},player)).status,409);
  assert.equal((await call("host/start",{},host)).status,200);

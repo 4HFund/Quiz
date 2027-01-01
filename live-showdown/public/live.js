@@ -1,4 +1,5 @@
 import {roomQr} from "./qr-join.mjs";
+import {mountNicknamePicker} from "./nickname.mjs";
 const $=id=>document.getElementById(id),host=new URLSearchParams(location.search).has("host");
 let key="",playerToken="",room="",game=null,clockOffset=0,lastSignature="",pollTimeout=0,stopped=false,pending=false;
 const show=(id,on)=>$(id).hidden=!on;
@@ -30,5 +31,6 @@ $("start").onclick=async()=>{try{render(await api("host/start",{}));loop();}catc
 $("stop").onclick=async()=>{if(!confirm("End this room? This discards any unfinished game."))return;try{await api("host/stop",{});stopped=true;clearTimeout(pollTimeout);show("game",false);show("hostSetup",true);$("key").value=key;key="";room="";game=null;lastSignature="";}catch(e){txt("hostRunStatus",e.message);}};
 $("full").onclick=async()=>{try{await document.documentElement.requestFullscreen();}catch{txt("hostRunStatus","Use your browser's full-screen command.");}};
 document.addEventListener("fullscreenchange",()=>document.body.classList.toggle("full-screen",!!document.fullscreenElement));
-$("joinForm").onsubmit=async e=>{e.preventDefault();room=$("room").value.toUpperCase().trim();if(!/^[A-Z2-9]{6}$/.test(room)){txt("joinStatus","Enter the six-character room code.");return;}const saved=read("foundery-showdown");playerToken=saved?.room===room?saved.token:"";try{let g=await api("join",{room});playerToken=g.token;write("foundery-showdown",{room,token:playerToken});stopped=false;render(g);loop();}catch(e){txt("joinStatus",e.message);}};
+const picker=mountNicknamePicker($("nicknamePicker"));
+$("joinForm").onsubmit=async e=>{e.preventDefault();room=$("room").value.toUpperCase().trim();if(!/^[A-Z2-9]{6}$/.test(room)){txt("joinStatus","Enter the six-character room code.");return;}const saved=read("foundery-showdown");playerToken=saved?.room===room?saved.token:"";try{let g=await api("join",{room,nickname:picker.value()});playerToken=g.token;write("foundery-showdown",{room,token:playerToken});stopped=false;render(g);loop();}catch(e){txt("joinStatus",e.message);}};
 if(host){show("landing",false);show("hostSetup",true);txt("modeLabel","MEDIA TEAM");}else{api("archive").then(g=>archive("archiveLanding",g.archive)).catch(()=>txt("archiveLanding","Past champions unavailable right now."));const query=new URLSearchParams(location.search).get("room");if(query)$("room").value=query.toUpperCase();else{const saved=read("foundery-showdown");if(saved?.room)$("room").value=saved.room;}}

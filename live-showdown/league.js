@@ -1,4 +1,5 @@
 import {LEAGUE_BANK} from "./league-bank.js";
+import {chooseNickname} from "./public/nickname.mjs";
 const DAY=86400000, EPOCH=Date.UTC(2027,0,4), LIMIT=400;
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
 const err=(message,status=400)=>json({error:message},status);
@@ -31,7 +32,7 @@ function publicId(){return crypto.randomUUID().replace(/-/g,"").slice(0,12);}
 function duelCode(){return Array.from({length:10},()=> "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[random(32)]).join("");}
 export function weeklyBoard(standings){let rows=Object.entries(standings).map(([id,p])=>({id,name:p.name,score:Object.values(p.scores).reduce((a,b)=>a+b,0),played:Object.keys(p.scores).length})).filter(p=>p.played>0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));let rank=0,last=-1;return rows.map((p,i)=>{if(p.score!==last){rank=i+1;last=p.score;}return {...p,rank};});}
 function dailyView(info,p,standings){const set=dailySet(info),answers=p?.daily?.[info.date]||[],board=weeklyBoard(standings);
- return {date:info.date,week:info.week,day:info.day,questionCount:5,joined:!!p,me:p?{publicId:p.id,name:p.name,rank:board.find(r=>r.id===p.id)?.rank||null,total:board.find(r=>r.id===p.id)?.score||0,played:board.find(r=>r.id===p.id)?.played||0,dailyScores:standings[p.id]?.scores||{},duels:p.duels||[]}:null,board:board.slice(0,30),today:{started:!!p&&Object.hasOwn(p.daily,info.date),index:answers.length,finished:answers.length===5,score:score(set,answers),question:answers.length<5&&p&&Object.hasOwn(p.daily,info.date)?publicQ(set,answers.length):null}};
+ return {date:info.date,week:info.week,day:info.day,questionCount:5,joined:!!p,me:p?{publicId:p.id,name:p.name,canCustomize:!p.customized,rank:board.find(r=>r.id===p.id)?.rank||null,total:board.find(r=>r.id===p.id)?.score||0,played:board.find(r=>r.id===p.id)?.played||0,dailyScores:standings[p.id]?.scores||{},duels:p.duels||[]}:null,board:board.slice(0,30),today:{started:!!p&&Object.hasOwn(p.daily,info.date),index:answers.length,finished:answers.length===5,score:score(set,answers),question:answers.length<5&&p&&Object.hasOwn(p.daily,info.date)?publicQ(set,answers.length):null}};
 }
 function duelView(d,p){let mine=p&&d.members[p.id],members=Object.values(d.members).map(x=>({name:x.name,id:x.id,finished:x.answers.length===5,score:x.answers.length===5?score(d.questions,x.answers):null,answered:x.answers.length}));return {code:d.code,owner:d.owner,joined:!!mine,members,questionCount:5,me:mine?{id:p.id,index:mine.answers.length,finished:mine.answers.length===5,score:score(d.questions,mine.answers),question:publicQ(d.questions,mine.answers.length)}:null};}
 export class League{
@@ -46,10 +47,19 @@ export class League{
    if(route==="/api/league/state"&&req.method==="GET")return json(dailyView(info,p,standings));
    if(route==="/api/league/join"&&req.method==="POST"){
      if(!p){if(Object.keys(standings).length>=LIMIT)return err("This week's league is full",429);
-       let id=publicId();while(standings[id])id=publicId();let name=nickname(standings),key=token();p={id,name,daily:{},duels:[],createdDuels:0};standings[id]={name,scores:{}};await tx.put("p:"+key,p);await tx.put("standings",standings);return json({token:key,...dailyView(info,p,standings)});}
+       let picked=chooseNickname(body.nickname,standings,nickname);if(picked.error)return err(picked.error,picked.status);
+       let id=publicId();while(standings[id])id=publicId();let name=picked.name,key=token();p={id,name,daily:{},duels:[],createdDuels:0,customized:!!body.nickname};standings[id]={name,scores:{}};await tx.put("p:"+key,p);await tx.put("standings",standings);return json({token:key,...dailyView(info,p,standings)});}
      return json({token:valid,...dailyView(info,p,standings)});
    }
    if(!p)return err("Create your anonymous nickname for this week first",401);
+   if(route==="/api/league/nickname"&&req.method==="POST"){
+     if(p.customized)return err("You already chose your nickname for this week",409);
+     if(!body.nickname)return err("Choose a nickname first");
+     let picked=chooseNickname(body.nickname,standings,nickname,p.id);if(picked.error)return err(picked.error,picked.status);
+     p.name=picked.name;p.customized=true;standings[p.id].name=p.name;
+     for(let code of p.duels){let d=await tx.get("d:"+code);if(d?.members[p.id]){d.members[p.id].name=p.name;await tx.put("d:"+code,d);}}
+     await tx.put("p:"+valid,p);await tx.put("standings",standings);return json(dailyView(info,p,standings));
+   }
    if(route==="/api/league/start"&&req.method==="POST"){if(!Object.hasOwn(p.daily,info.date)){p.daily[info.date]=[];await tx.put("p:"+valid,p);}return json(dailyView(info,p,standings));}
    if(route==="/api/league/answer"&&req.method==="POST"){
      if(body.date!==info.date)return err("A new day's challenge is available. Refresh to start.",409);

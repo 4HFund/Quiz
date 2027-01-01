@@ -1,5 +1,6 @@
 import {BANK} from "./bank.js";
 import {League,leagueDate} from "./league.js";
+import {chooseNickname} from "./public/nickname.mjs";
 export {League};
 const LIMIT=250, TOTAL=600_000, LOBBY=60_000, QUESTION=35_000, REVEAL=10_000, BREAK=30_000;
 const additions=["Bold","Bright","Kind","Swift","Calm","Clever","Happy","Lucky","Brave","Mighty","Sunny","Golden","Curious","Dazzling","Playful","Steady"], animals=["Otter","Eagle","Fox","Bear","Tiger","Penguin","Falcon","Dolphin","Koala","Panda","Lion","Owl","Bison","Wolf","Gator","Rabbit"];
@@ -86,7 +87,8 @@ export class Game {
       if(game.players[auth])return json({token:auth,...publicState(game,now,auth,archive)});
       if(["podium","finished"].includes(timeline(game.start,now).phase))return error("This round is over. See you next time!",409);
       if(Object.keys(game.players).length>=LIMIT)return error("This room is full. Play along on the big screen!",429);
-      const key=token();game.players[key]={name:alias(game.players),score:0,correct:0,streak:0,answers:Array(10).fill(null),deltas:Array(10).fill(0)};
+      const picked=chooseNickname(body.nickname,game.players,alias);if(picked.error)return error(picked.error,picked.status);
+      const key=token();game.players[key]={name:picked.name,score:0,correct:0,streak:0,answers:Array(10).fill(null),deltas:Array(10).fill(0)};
       await tx.put("active",game);return json({token:key,...publicState(game,now,key,archive)});
     }
     if(route==="/api/answer"&&req.method==="POST"){
