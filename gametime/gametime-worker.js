@@ -59,7 +59,7 @@ function gtBoard(g,t){
 }
 function gtPublic(g,now,token='',host=false){
  const t=gtTimeline(g,now),q=g.q[t.index],rank=gtBoard(g,t),p=g.p[token],me=rank.find(x=>x.id===token);
- const out={room:g.code,practice:g.practice,phase:t.phase,index:t.index,endsAt:t.endsAt,startsAt:t.startsAt,remaining:t.remaining,serverTime:now,players:Object.keys(g.p).length,rounds:g.q.length,
+ const out={room:g.code,practice:g.practice,phase:t.phase,index:t.index,endsAt:t.endsAt,startsAt:t.startsAt,remaining:t.remaining,serverTime:now,players:Object.keys(g.p).length,rounds:g.q.length,route:g.q.map(r=>r.kind),
  leaderboard:rank.slice(0,12).map(({id,...v})=>v)};
  if(host)out.roster=rank.map(({id,...v})=>({...v,member:g.p[id].member}));
  if(q && ['question','race','reveal'].includes(t.phase)){
