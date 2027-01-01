@@ -68,11 +68,13 @@ function gtPublic(g,now,token='',host=false){
  leaderboard:rank.slice(0,12).map(({id,...v})=>v)};
  if(host)out.roster=rank.map(({id,...v})=>({...v,member:g.p[id].member}));
  if(q && ['question','race','reveal'].includes(t.phase)){
+  const ballots=q.kind==='race'?[]:Object.values(g.p).map(person=>person.a[t.index]?.choice).filter(Number.isInteger);
+  if(q.kind!=='race')out.answered=ballots.length;
   out.question={kind:q.kind,prompt:q.prompt,options:q.options,icon:q.icon,photo:q.photo?'/api/gametime/photo?room='+g.code+'&i='+t.index:null,duration:q.duration,
-   ...(t.phase==='reveal'?{correct:q.correct,explain:q.explain}:{})};
+   ...(t.phase==='reveal'?{correct:q.correct,explain:q.explain,...(q.kind!=='race'?{votes:q.options.map((_,i)=>ballots.filter(x=>x===i).length)}:{})}:{})};
   if(q.kind==='race')out.race=gtRace(g,t.index).slice(0,12).map(({id,...v})=>({...v,progress:Math.min(100,v.taps)}));
  }
- if(p)out.me={name:p.name,color:p.color,score:me?.score||0,rank:me?.rank||0,answer:p.a[t.index]?.choice??null,progress:p.r[t.index]?.taps||0};
+ if(p)out.me={name:p.name,color:p.color,score:me?.score||0,rank:me?.rank||0,answer:p.a[t.index]?.choice??null,progress:p.r[t.index]?.taps||0,...(t.phase==='reveal'&&q?.kind!=='race'?{roundPoints:p.a[t.index]?.points||0}:{})};
  return out;
 }
 async function gtFetch(req,storage,env){
