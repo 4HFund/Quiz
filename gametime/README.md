@@ -16,3 +16,8 @@ The new module in gametime-worker.js is an additive extension; it expects the or
 
 ## Tests
 Run `node test.mjs` for the local mocked Durable Object integration. It checks auth, joining, duplicate nicknames, hidden correct answers and scores, lockout, timed reveal, race boost throttling and completion. The browser-test.cjs requires a working Chromium and Playwright installation; it tests independent host, player and display contexts.
+
+## The Sunday Journey
+- Full host, player, and sanctuary views now use an original illustrated journey map. The public room state includes an ordered list of game **formats**, not photo bytes or unrevealed answers.
+- Use `/gametime?preview=journey` for a sample-only, non-ranked route preview. The live room uses real players, server timing, and the selected round order. The Speedway's perspective road reflects server-confirmed progress.
+- The official 2027 logo is embedded as an optimized copy of the supplied church artwork. The three actual Foundery photo presets are deployment-only: the authenticated Cloudflare Worker defines `GT_PRESET_PHOTOS` with keys `where-clothing`, `picture-mission`, and `leader-dave`. Keep their bytes out of public GitHub and the public demo. On a new room, the backend resolves the preset key into the existing room-scoped photo store; photos are served only during their corresponding round. When deploying without private presets, remove or replace those preset photos in the host editor.
