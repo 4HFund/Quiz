@@ -17,11 +17,11 @@ npx wrangler login
 npx wrangler deploy
 npx wrangler secret put HOST_KEY
 ```
-Generate a strong random host key (minimum 24 characters); securely share only with authorized media team members. Never commit or put it in a URL. Before public rollout, confirm the Worker URL, set up a private rehearsal, and optionally add a short church-domain or a locally rendered QR code for the permanent player URL. Do not replace the original show or public homepage until tested.
+Generate a strong random host key (minimum 16 characters, 24+ recommended); securely share only with authorized media team members. Never commit or put it in a URL. Before public rollout, confirm the Worker URL, set up a private rehearsal, and optionally add a short church-domain or a locally rendered QR code for the permanent player URL. Do not replace the original show or public homepage until tested.
 
 ## Sunday workflow
 1. At the booth, open the Worker URL with ?host=1, enter the host key and open an official room.
-2. Display the URL and six-character room code on the sanctuary screen; congregants use their phones.
+2. Display the room-specific QR code on the sanctuary screen; congregants scan it with their phone camera and tap Play now. The room code is already filled.
 3. Start at approximately 10:14:57 for the three-second sync lead-in; actual display runs 10:15–10:25 if service is 10:30. Cue existing five-minute countdown at 10:25.
 4. Rehearsal mode is available beforehand. Use a host laptop and separate phones; verify wrong and correct answers, duplicate prevention, disconnect/rejoin, reveal, scoreboard, timer, and archive persistence across new room creation.
 5. Stop clears the active room; do not use it on an unfinished official game unless abandoning it. Finished official games are archived on subsequent poll. Weekly champions are stored as generated aliases.
@@ -33,4 +33,4 @@ Add an optional large screen announcement playlist during intermissions using th
 ```sh
 node --test test.mjs
 ```
-These unit tests cover scheduling, question selection and score calculations. Local multi-device and deployed end-to-end tests are required before publishing.
+Tests cover scheduling, question selection, score calculations, room lifecycle, host validation and QR creation. Local multi-device and deployed end-to-end tests are required before publishing.
